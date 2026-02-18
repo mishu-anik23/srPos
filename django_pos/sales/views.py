@@ -9,7 +9,7 @@ from django_pos import settings
 from django.template.loader import get_template
 from customers.models import Customer
 from products.models import Product
-from weasyprint import HTML, CSS
+from django_pos.pdf_utils import html_to_pdf
 from .models import Sale, SaleDetail
 import json
 from django.db import transaction
@@ -125,11 +125,9 @@ def receipt_pdf_view(request, sale_id):
     }
     html_template = template.render(context)
 
-    # CSS Boostrap
+    # CSS Bootstrap (optional; receipt template has inline styles)
     css_url = os.path.join(
         settings.BASE_DIR, 'static/css/receipt_pdf/bootstrap.min.css')
 
-    # Create the pdf
-    pdf = HTML(string=html_template).write_pdf(stylesheets=[CSS(css_url)])
-
+    pdf = html_to_pdf(html_template, css_path=css_url)
     return HttpResponse(pdf, content_type="application/pdf")

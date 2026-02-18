@@ -64,39 +64,21 @@ A Point of Sale web app for businesses built with Python and Django for learning
   source venv/bin/activate
   ```
 
-  4. Install dependencies:  
-  ` pip install -r requirements.txt`
+  4. Install dependencies (from the **django_pos** folder):  
+  ```
+  cd django_pos
+  pip install -r requirements.txt
+  ```
+  PDF receipts use **xhtml2pdf** (pure Python); no GTK or other system libraries are required, including on Windows.
   
-  5.  Update pip and setuptools  
-  ` python -m pip install --upgrade pip setuptools`  
-  
-  6. Install GTK to create the PDF files:  
-   [Official documentation](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation)
-  
-  7. Windows Users (IMPORTANT)‼:
-
-     Only Windows 11 64-bit is supported ‼
-
-     After installing GTK, you need to add it to your system's Path environment variable. Follow these steps:
-
-      - Assuming you installed GTK at:
-        `C:\Program Files\GTK3-Runtime Win64\bin`  
-        This will be your new variable that you need to add to Path
-        
-      - Refer to this tutorial for detailed instructions on adding to the Path environment variable:
-        [Tutorial add to the Path enviroment variable](https://helpdeskgeek.com/windows-10/add-windows-path-environment-variable/)  
-    
-      - If you encounter an error such as "cannot load library," refer to this documentation for troubleshooting:
-        [Missing Library Error](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#missing-library)  
-  
-  9. Restart your computer: After completing the steps above, it is essential to restart your computer for the changes to take effect properly. ‼
+  5. (Optional) Update pip and setuptools:  
+  ` python -m pip install --upgrade pip setuptools`
   
 ## Run it locally
-After restarting your computer
 
-1. Go to the project directory: `cd django_point_of_sale`
+1. Go to the project directory (e.g. `cd django_pos` or your repo folder).
 
-2. Activate the virtual enviroment
+2. Activate the virtual environment
 
     PowerShell:
     ```

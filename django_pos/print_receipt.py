@@ -1,7 +1,8 @@
+import os
 from django_pos.wsgi import *
 from django_pos import settings
 from django.template.loader import get_template
-from weasyprint import HTML, CSS
+from django_pos.pdf_utils import html_to_pdf
 
 
 def print_receipt():
@@ -9,11 +10,11 @@ def print_receipt():
     context = {"name": "Jorge"}
     html_template = template.render(context)
 
-    # CSS Boostrap
+    # CSS Bootstrap (optional)
     css_url = os.path.join(
         settings.BASE_DIR, 'static/css/receipt_pdf/bootstrap.min.css')
 
-    # Create the pdf
-    HTML(string=html_template).write_pdf(
-        target="receipt.pdf", stylesheets=[CSS(css_url)])
+    pdf_bytes = html_to_pdf(html_template, css_path=css_url)
+    with open("receipt.pdf", "wb") as f:
+        f.write(pdf_bytes)
 
